@@ -1,9 +1,9 @@
 import { Pill } from "../../components/task";
-import yellowStarIcon from "../../assets/yellow-star.svg";
+import greenStarIcon from "../../assets/green-star.svg";
 import whiteStarIcon from "../../assets/white-star.svg";
 import Button from "../../components/Button";
 
-const TaskList = ({ list }) => {
+const TaskList = ({ list ,handleStared,handleDelete}) => {
   return (
     <div className="overflow-auto">
       <table className="table-fixed overflow-auto xl:w-full">
@@ -34,10 +34,11 @@ const TaskList = ({ list }) => {
               className="border-b border-[#2E3443] [&>td]:align-baseline [&>td]:px-4 [&>td]:py-2"
             >
               <td className="w-1/12 text-left">
-                {
+                <div onClick={()=>handleStared(task.id)} className="cursor-pointer">
+                  {
                   task.isStared ? (
                     <img
-                      src={yellowStarIcon}
+                      src={greenStarIcon}
                       alt="Star Icon"
                       className="h-5 w-5"
                     />
@@ -47,6 +48,7 @@ const TaskList = ({ list }) => {
                       className="h-5 w-5"
                     />)
                 }
+                </div>
               </td>
               <td className="w-2/12 text-left">{task.title}</td>
               <td className="w-4/12 text-left">
@@ -71,10 +73,12 @@ const TaskList = ({ list }) => {
                   <Button
                     name="Delete"
                     colorClass="border border-red-500 text-red-500"
+                    onSmash={()=>handleDelete(task.id)}
                   />
                   <Button
                     name="Edit"
                     colorClass="border border-blue-500 text-blue-500"
+
                   />
                 </div>
               </td>
