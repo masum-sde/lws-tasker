@@ -1,8 +1,9 @@
+import { Homepage } from "./view";
 
 const App = () => {
   return (
-    <div className="bg-red-500">
-      Hello WORld
+    <div>
+      <Homepage />
     </div>
   );
 };
