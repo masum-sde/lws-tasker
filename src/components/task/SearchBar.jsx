@@ -1,5 +1,11 @@
+import { useState } from "react";
 import searchIcon from "../../assets/search.svg";
-const SearchBar = () => {
+const SearchBar = ({onSearch}) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  function handleSearch(e) {
+    e.preventDefault();
+    onSearch(searchTerm);
+  }
   return (
     <section>
       <div className="p-2 flex justify-end">
@@ -11,11 +17,14 @@ const SearchBar = () => {
                 id="search-dropdown"
                 className="z-20 block w-full bg-gray-800 px-4 py-2 pr-10 focus:outline-none"
                 placeholder="Search Task"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)} 
                 required
               />
               <button
                 type="submit"
                 className="absolute right-2 top-0 h-full rounded-e-lg text-white md:right-4"
+                onClick={handleSearch}
               >
                 <img src={searchIcon} alt="" />
                 <span className="sr-only">Search</span>
